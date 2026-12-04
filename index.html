@@ -63,15 +63,17 @@ button{font:inherit;color:inherit;}
 @media (max-width:600px){.tabs a{padding:10px 10px;font-size:13px}}
 </style>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="mast wrap" id="inicio">
- <div class="tw"><h1 class="glow">Lola Mantel</h1><svg class="spk s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg><svg class="spk s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg><svg class="spk s3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg></div>
- <p><span class="dec">⋆˙⟡</span> dirección creativa · fotografía · filmmaking · buenos aires <span class="dec">⟡˙⋆</span></p>
-</header>
-<nav class="tabs" aria-label="Secciones"><ul>
- <li><a href="#hola">hola</a></li><li><a href="#galeria">galería</a></li><li><a href="#galeria-fav">favoritas</a></li><li><a href="#contacto">contacto</a></li>
-</ul></nav>
+
+
 
 <style>
+.nm{margin:0;font-size:clamp(40px,5.6vw,72px);line-height:1;animation:focus 2.4s ease-out both}
+.ibody .tw{padding:0 .3em 0 0;margin:0 0 4px}
+.nmsub .dec{font-size:1em;vertical-align:0}.nmsub{color:var(--dim)!important;font-size:13px!important;margin:6px 0 16px!important}
+.ilinks{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:4px 0 12px;font-size:15px}
+.ilinks a{text-decoration:none;color:#fff;text-shadow:0 0 8px rgba(150,220,255,.8);padding:6px 0}
+.ilinks a:hover{text-decoration:underline}
+.ilinks span{color:var(--dim)}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:28px;align-items:center}
 .portrait{border-right:1px solid var(--rule);background:#09090b;display:grid;place-items:center;align-self:stretch;position:relative}
 .portrait{display:flex!important;flex-direction:column;gap:3px}
@@ -181,12 +183,14 @@ h2.glow.fx.in{opacity:1;filter:none}
  <div class="bt"><button type="button" data-x>Aceptar</button><a class="w98b" id="w98ig" href="https://www.instagram.com/loliimantel/">Ir a Instagram</a></div>
 </div>
 
-<section class="wrap" id="hola">
+<section class="wrap" id="hola" style="padding-top:clamp(24px,5vw,56px)">
  <div class="box">
   <div class="boxh"><span>hola.html</span><span>actualizado 04.12.2026</span></div>
   <div class="intro">
    <div class="portrait" id="portrait"><img src="img/yo.jpg" alt="Lola Mantel junto a una ventana, con su reflejo en el vidrio" width="1600" height="899"><img src="img/yo.jpg" alt="" width="1600" height="899"><img src="img/yo.jpg" alt="" width="1600" height="899"></div>
    <div class="ibody">
+    <div class="tw"><h1 class="glow nm">Lola Mantel</h1><svg class="spk s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg><svg class="spk s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg><svg class="spk s3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg></div>
+    <p class="nmsub"><span class="dec">⋆˙⟡</span> dirección creativa · fotografía · filmmaking · buenos aires <span class="dec">⟡˙⋆</span></p>
         <p>Soy estudiante de Dirección de Cine en la FUC. Me dedico a la fotografía, principalmente de recitales, y a la dirección creativa. Creo que cada oportunidad audiovisual es única, y que de cada una puede salir algo original y con sentido estético.</p>
     <table class="facts"><tbody>
      <tr><th scope="row">estudio</th><td>Dirección de Cine · FUC</td></tr>
@@ -195,6 +199,7 @@ h2.glow.fx.in{opacity:1;filter:none}
      <tr><th scope="row">en esta página</th><td id="stat"></td></tr>
      <tr><th scope="row">contacto</th><td><a href="https://www.instagram.com/loliimantel/">@loliimantel</a> en Instagram</td></tr>
     </tbody></table>
+    <nav class="ilinks" aria-label="Secciones"><a href="#galeria">galería</a><span>·</span><a href="#galeria-fav">favoritas</a><span>·</span><a href="#contacto">contacto</a></nav>
     <div class="howto" aria-label="Cómo recorrer la página"><span><b>1.</b> elegí una categoría</span><span><b>2.</b> deslizá las portadas</span><span><b>3.</b> tocá una para entrar</span><span><b>4.</b> tocá una foto para verla grande</span></div>
    </div>
   </div>
