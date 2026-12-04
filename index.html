@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
 .glow{font-family:"Arial Black","Arial Bold",Gadget,sans-serif;font-weight:900;color:#fff;text-shadow:var(--glow);letter-spacing:-.01em}
 .box{background:var(--panel);border:1px solid var(--rule)}
-.boxh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule);background:linear-gradient(#1b1b20,#121215);font-size:13px;color:var(--dim)}
+.boxh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule);background:linear-gradient(rgba(30,30,36,.55),rgba(18,18,21,.45));font-size:13px;color:var(--dim)}
 .bgfx{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(90px);opacity:.55}
 .bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%}
 .bgfx i:nth-child(1){background:#1f4fff;left:5%;top:0;animation:drift1 38s ease-in-out infinite alternate}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;}
 @keyframes drift1{to{transform:translate(30vw,40vh) scale(1.2)}}
 @keyframes drift2{to{transform:translate(-40vw,-25vh) scale(.8)}}
 @keyframes drift3{to{transform:translate(20vw,-45vh) scale(1.15)}}
-.box{background:rgba(14,14,16,.82)}
+.box{background:rgba(14,14,16,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){#flash.go{animation:none}}
 </style>
 </head>
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;}
 
 
 <style>
-.nm{margin:0;font:900 clamp(40px,5.6vw,72px)/1 "Arial Black",Gadget,sans-serif;color:#fff;letter-spacing:-.01em}
+.nm{margin:0;font:900 clamp(30px,4vw,44px)/1.05 "Arial Black",Gadget,sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:0 0 6px rgba(190,235,255,.55),0 0 18px rgba(80,170,255,.25)}
 .ibody .tw{padding:0 .3em 0 0;margin:0 0 4px}
 .nmsub .dec{font-size:1em;vertical-align:0}.nmsub{color:var(--dim)!important;font-size:13px!important;margin:6px 0 16px!important}
 .ilinks{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:4px 0 12px;font-size:15px}
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;}
 .facts{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
 .facts th{text-align:left;color:var(--dim);font-weight:400;width:9.5em;padding:6px 10px 6px 0;vertical-align:top;border-top:1px solid var(--rule)}
 .facts td{padding:6px 0;border-top:1px solid var(--rule)}
-.howto{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:10px 12px;border:1px solid var(--rule);background:#0a0a0c;font-size:13px}
+.howto{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);background:rgba(10,10,12,.35);font-size:13px}
 .howto b{color:#fff;font-weight:400;text-shadow:0 0 8px rgba(160,190,255,.9)}
 @media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.portrait{border-right:0;border-bottom:1px solid var(--rule);}}
 </style>
@@ -215,7 +215,7 @@ h2.glow.fx.in{opacity:1;filter:none}
 .arrows button,.btn{min-width:44px;min-height:40px;padding:6px 12px;border:1px solid #3a3a40;background:linear-gradient(#202026,#141418);font-size:14px;color:var(--ink)}
 .arrows button:hover,.btn:hover{border-color:#6a6a74;text-shadow:0 0 8px rgba(180,200,255,.9)}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:#3a3a40 transparent}
-.card{flex:none;width:clamp(210px,24vw,280px);scroll-snap-align:start;border:1px solid var(--rule);background:var(--panel);padding:0;text-align:left;display:flex;flex-direction:column}
+.card{flex:none;width:clamp(210px,24vw,280px);scroll-snap-align:start;border:1px solid rgba(255,255,255,.12);background:rgba(14,14,16,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0;text-align:left;display:flex;flex-direction:column}
 .card .im{aspect-ratio:4/5;overflow:hidden;background:#111}
 .card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .card:hover img{transform:scale(1.03)}
@@ -226,7 +226,7 @@ h2.glow.fx.in{opacity:1;filter:none}
 .card .n{display:block;color:var(--link);font-size:13px;margin-top:4px;text-decoration:underline}
 .short .arrows{display:none}
 @media (min-width:701px){.short .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));overflow:visible}.short .card{width:auto}.short .card .im{aspect-ratio:4/5}}
-.cta{justify-content:center;align-items:center;text-align:center;gap:8px;padding:24px 18px;border:1px dashed #3d4a55;background:rgba(10,14,18,.55);text-decoration:none;color:var(--text);min-height:200px}
+.cta{justify-content:center;align-items:center;text-align:center;gap:8px;padding:24px 18px;border:1px dashed #3d4a55;background:rgba(10,14,18,.3);text-decoration:none;color:var(--text);min-height:200px}
 .cta .q{font-size:15px;color:var(--dim)}
 .cta .a{font-family:"Arial Black",Gadget,sans-serif;font-size:clamp(20px,2.2vw,28px);line-height:1.1;color:#fff;text-shadow:0 0 10px rgba(150,220,255,.6)}
 .cta .n{font-size:13px;color:var(--link);text-decoration:underline}
@@ -256,7 +256,7 @@ h2.glow.fx.in{opacity:1;filter:none}
 .card{position:relative}
 .badge{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;padding:3px 8px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.35);font-size:12px;color:#fff}
 .play{position:absolute;right:10px;top:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:12px;padding-left:2px}
-.favban{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);width:100%;padding:0;border:1px solid var(--rule);background:rgba(14,14,16,.82);text-align:left}
+.favban{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);width:100%;padding:0;border:1px solid rgba(255,255,255,.12);background:rgba(14,14,16,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left}
 .favban .mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:clamp(260px,34vw,420px)}
 .favban .mos img{width:100%;height:100%;object-fit:cover;display:block}
 .favban .mos img:first-child{grid-row:span 2}
