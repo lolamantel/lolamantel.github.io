@@ -392,7 +392,7 @@ function spawn(){live=true;cam.hidden=false;x=Math.random()*(innerWidth-120)+20;
 function hide(){live=false;cam.classList.remove('on');cancelAnimationFrame(raf);setTimeout(()=>{if(!live)cam.hidden=true},1000)}
 cam.hidden=true;setTimeout(spawn,6000);
 let wf=null;
-const MSG=['¡epa! me encontraste ✧˖°.<br>escribime 👉 <a href="https://www.instagram.com/loliimantel/">@loliimantel</a>', 'che, no me toques<br>que estoy laburando 📸', 'uh, saliste con los ojos cerrados.<br>¿otra? ✦', 'me quedé sin batería,<br>bancame un toque 🔋', 'dale que no muerdo,<br>escribime 👉 <a href="https://www.instagram.com/loliimantel/">@loliimantel</a> ✧', 'esto no es un boliche<br>pero casi ⋆.˚'];
+const MSG=['¡me encontraste! ✧˖°.<br>escribime 👉 <a href="https://www.instagram.com/loliimantel/">@loliimantel</a>'];
 let mi=0;try{mi=+(localStorage.getItem('lm-msg')||0)}catch(e){}
 function nextMsg(){document.getElementById('w98m').innerHTML=MSG[mi%MSG.length];mi++;try{localStorage.setItem('lm-msg',mi%MSG.length)}catch(e){}}
 cam.onclick=()=>{nextMsg();flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');hide();wf=document.activeElement;setTimeout(()=>{w.hidden=false;w.querySelector('.bt [data-x]').focus()},180)};
