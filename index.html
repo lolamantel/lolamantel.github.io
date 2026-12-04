@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;}
 .spk{position:absolute;fill:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(140,170,255,.9));animation:tw 2.8s ease-in-out infinite}
 .s1{width:34px;left:-6px;top:-4px}.s2{width:22px;right:4px;top:10%;animation-delay:.9s}.s3{width:16px;right:22%;bottom:-6px;animation-delay:1.7s}
 @keyframes tw{0%,100%{transform:scale(.2) rotate(0);opacity:0}45%{transform:scale(1) rotate(90deg);opacity:1}70%{transform:scale(.6) rotate(140deg);opacity:.6}}
-.ap{width:18px;height:18px;vertical-align:-4px;margin-right:6px;color:#9fb5ff;animation:spin 8s linear infinite;cursor:pointer}
+.ap{width:18px;height:18px;vertical-align:-4px;margin-right:6px;color:#9fb5ff;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tabs{position:sticky;top:0;z-index:30;background:rgba(5,5,6,.92);backdrop-filter:blur(6px);border-block:1px solid var(--rule)}
 .tabs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:0;padding:0;list-style:none}
@@ -357,13 +357,12 @@ P.forEach(p=>p.bs=new Set(p.b||[]));
 
 /* local edits (only in the editor's own browser, until baked in) */
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const canEdit=!!LS.get('lm-edit');
+const canEdit=false;
 function applyLocal(p){const s=LS.get('lm-o-'+p.id);if(!s)return;const m=Object.fromEntries(p.p.map(x=>[x[0],x]));const o=s.o.filter(n=>m[n]);p.p.forEach(x=>{if(!o.includes(x[0]))o.push(x[0])});p.p=o.map(n=>m[n]);p.bs=new Set((s.b||[]).filter(n=>m[n]))}
-P.forEach(applyLocal);
 
 
 /* gallery rows */
-const fpos=p=>(LS.get('lm-pos-'+p.id)||p.f||'50% 50%');
+const fpos=p=>(p.f||'50% 50%');
 const card=p=>`<button type="button" class="card" data-open="${p.id}"><span class="im"><img loading="lazy" draggable="false" src="${T(p.p[0][0])}" style="object-position:${fpos(p)}" alt=""></span><span class="cap"><span class="t">${esc(p.t)}</span><span class="v">${esc(p.v)}</span><span class="n">${p.dev===2?'en desarrollo…':p.yt?'ver video y fotos »':p.note?`ver ${p.p.length} fotos del rodaje »`:`ver ${p.p.length} fotos »`}</span></span>${p.dev?`<span class="badge"><span class="ring s"></span>${p.badge||'en desarrollo'}</span>`:''}${p.yt?'<span class="play">▶</span>':''}</button>`;
 const STK={rec:'<span class="stk rays" aria-hidden="true"><svg viewBox="0 0 78 58"><g>'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${39+Math.cos(a)*6}" y1="${29+Math.sin(a)*6}" x2="${39+Math.cos(a)*60}" y2="${29+Math.sin(a)*60}"/>`}).join('')+'</g></svg></span>',back:'<span class="stk r tv" aria-hidden="true"><i></i><b></b></span>',dc:'<span class="stk stack" aria-hidden="true"><span>'+'<em>creativa</em>'.repeat(10)+'</span></span>',ev:'<span class="stk r dots" aria-hidden="true"><i></i><i></i></span>',otros:'<span class="stk blurw" aria-hidden="true"><span>blur</span></span>'};
 const DEC={rec:'⋆.˚',back:'₊˚⊹',dc:'✶⋆.˚',ev:'⋆˙⟡',otros:'‧₊˚.'};
@@ -382,8 +381,6 @@ cats.addEventListener('click',e=>{
 
 /* edit mode: 5 taps on the footer diaphragm; frame covers by dragging */
 function collect(){const all={};P.forEach(p=>{const s=LS.get('lm-o-'+p.id);const f=LS.get('lm-pos-'+p.id);if(s||f)all[p.id]=Object.assign({},s||{},f?{f}:{})});return all}
-let taps=0,tapT=null;
-document.querySelector('footer .ap').addEventListener('click',()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;const on=!LS.get('lm-edit');on?LS.set('lm-edit',1):LS.del('lm-edit');location.reload()}});
 document.getElementById('ecopy').onclick=e=>{const txt='ORDEN-PORTFOLIO '+JSON.stringify(collect());const ta=document.getElementById('ecode2');ta.hidden=false;ta.value=txt;ta.select();navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='¡copiado! pegámelo en el chat'},()=>{e.target.textContent='copialo del recuadro'})};
 document.getElementById('eexit').onclick=()=>{LS.del('lm-edit');location.reload()};
 let fr=null;
